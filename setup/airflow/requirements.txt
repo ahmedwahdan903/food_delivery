@@ -1,0 +1,7 @@
+psycopg[binary]
+python-dotenv
+pyarrow
+pyyaml
+tzdata
+databricks-sdk
+confluent-kafka

@@ -1,0 +1,37 @@
+# Batch tables to extract.
+# Supported types: BIGINT, NUMERIC, TEXT, TIMESTAMP
+batch:
+  channels:
+    primary_key: channel_id
+    columns:
+      channel_id: BIGINT
+      channel_name: TEXT
+      channel_type: TEXT
+
+  drivers:
+    primary_key: driver_id
+    columns:
+      driver_id: BIGINT
+      driver_modal: TEXT
+      driver_type: TEXT
+
+  hubs:
+    primary_key: hub_id
+    columns:
+      hub_id: BIGINT
+      hub_name: TEXT
+      hub_city: TEXT
+      hub_state: TEXT
+      hub_latitude: NUMERIC
+      hub_longitude: NUMERIC
+
+  stores:
+    primary_key: store_id
+    columns:
+      store_id: BIGINT
+      hub_id: BIGINT
+      store_name: TEXT
+      store_segment: TEXT
+      store_plan_price: NUMERIC
+      store_latitude: NUMERIC
+      store_longitude: NUMERIC

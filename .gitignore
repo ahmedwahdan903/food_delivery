@@ -1,0 +1,14 @@
+# secrets
+.env
+
+# data files
+*.csv
+raw_data/
+
+# runtime files
+log/
+state/
+
+# Python
+__pycache__/
+*.pyc

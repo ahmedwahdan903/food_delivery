@@ -1,0 +1,25 @@
+services:
+  airflow:
+    build: ./airflow
+    container_name: delivery_airflow
+    command: standalone          # scheduler + web UI in one light container
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      # inside Docker the addresses differ from the ones in .env
+      POSTGRES_HOST: host.docker.internal
+      KAFKA_BOOTSTRAP: kafka1:29092,kafka2:29092,kafka3:29092
+      STREAM_RUN_SECONDS: "60"   # each streaming run works for 60 seconds, then exits
+    volumes:
+      - ./airflow/dags:/opt/airflow/dags
+      - ../extract_data:/opt/airflow/project/extract_data
+      - ../simulator:/opt/airflow/project/simulator
+      - ../pure_data:/opt/airflow/project/pure_data:ro
+      - ../config:/opt/airflow/project/config
+      - ../state:/opt/airflow/project/state
+      - ../log:/opt/airflow/project/log
+      - ../.env:/opt/airflow/project/.env:ro

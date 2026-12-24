@@ -1,0 +1,51 @@
+# Streaming tables to consume.
+# Supported types: BIGINT, NUMERIC, TEXT, TIMESTAMP
+streaming:
+  orders:
+    columns:
+      order_id: BIGINT
+      store_id: BIGINT
+      channel_id: BIGINT
+      payment_order_id: BIGINT
+      delivery_order_id: BIGINT
+      order_status: TEXT
+      order_amount: NUMERIC
+      order_delivery_fee: NUMERIC
+      order_delivery_cost: NUMERIC
+      order_created_hour: BIGINT
+      order_created_minute: BIGINT
+      order_created_day: BIGINT
+      order_created_month: BIGINT
+      order_created_year: BIGINT
+      order_moment_created: TIMESTAMP
+      order_moment_accepted: TIMESTAMP
+      order_moment_ready: TIMESTAMP
+      order_moment_collected: TIMESTAMP
+      order_moment_in_expedition: TIMESTAMP
+      order_moment_delivering: TIMESTAMP
+      order_moment_delivered: TIMESTAMP
+      order_moment_finished: TIMESTAMP
+      order_metric_collected_time: NUMERIC
+      order_metric_paused_time: NUMERIC
+      order_metric_production_time: NUMERIC
+      order_metric_walking_time: NUMERIC
+      order_metric_expediton_speed_time: NUMERIC
+      order_metric_transit_time: NUMERIC
+      order_metric_cycle_time: NUMERIC
+
+  deliveries:
+    columns:
+      delivery_id: BIGINT
+      delivery_order_id: BIGINT
+      driver_id: BIGINT
+      delivery_distance_meters: NUMERIC
+      delivery_status: TEXT
+
+  payments:
+    columns:
+      payment_id: BIGINT
+      payment_order_id: BIGINT
+      payment_amount: NUMERIC
+      payment_fee: NUMERIC
+      payment_method: TEXT
+      payment_status: TEXT
